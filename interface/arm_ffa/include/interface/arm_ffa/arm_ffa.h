@@ -1052,3 +1052,81 @@ enum ffa_error {
  * * w4-7:   Should be zero.
  */
 #define FFA_FRAMEWORK_MSG_VM_DESTROYED_RESP 7
+
+/**
+ * FFA_FRAMEWORK_MSG_PSCI_REQ - Power management request.
+ *
+ * The SPMC sends it to an execution context of a partition that subscribed to
+ * the event in its manifest, on the PE that the PSCI call is about to power
+ * down.
+ *
+ * Register arguments:
+ *
+ * * w0:     &SMC_FC_FFA_MSG_SEND_DIRECT_REQ
+ * * w1:     SPMC ID in bit[31:16], SP ID in [15:0]
+ * * w2:     Message Flags.
+ *           bit[31]   : 1 for framework message.
+ *           bit[30:8] : Reserved. Must be 0.
+ *           bit[7:0]  : &FFA_FRAMEWORK_MSG_PSCI_REQ
+ * * w3:     Function ID of the PSCI call: CPU_OFF or CPU_SUSPEND.
+ * * w4-7:   Arguments of the PSCI call, or zero.
+ */
+#define FFA_FRAMEWORK_MSG_PSCI_REQ 0
+
+/**
+ * FFA_FRAMEWORK_MSG_WARM_BOOT_REQ - Warm boot request.
+ *
+ * The SPMC sends it to an execution context of a partition that subscribed to
+ * the event in its manifest, when the PE that it was told about powers up
+ * again.
+ *
+ * Register arguments:
+ *
+ * * w0:     &SMC_FC_FFA_MSG_SEND_DIRECT_REQ
+ * * w1:     SPMC ID in bit[31:16], SP ID in [15:0]
+ * * w2:     Message Flags.
+ *           bit[31]   : 1 for framework message.
+ *           bit[30:8] : Reserved. Must be 0.
+ *           bit[7:0]  : &FFA_FRAMEWORK_MSG_WARM_BOOT_REQ
+ * * w3:     Warm boot type: &FFA_WARM_BOOT_TYPE_S2RAM or
+ *           &FFA_WARM_BOOT_TYPE_NOT_S2RAM.
+ * * w4-7:   Should be zero.
+ */
+#define FFA_FRAMEWORK_MSG_WARM_BOOT_REQ 1
+
+/**
+ * FFA_FRAMEWORK_MSG_PM_RESP - Response to a power management request.
+ *
+ * Register arguments:
+ *
+ * * w0:     &SMC_FC_FFA_MSG_SEND_DIRECT_RESP
+ * * w1:     SP ID in bit[31:16], SPMC ID in [15:0]
+ * * w2:     Message Flags.
+ *           bit[31]   : 1 for framework message.
+ *           bit[30:8] : Reserved. Must be 0.
+ *           bit[7:0]  : &FFA_FRAMEWORK_MSG_PM_RESP
+ * * w3:     SP return status code:
+ *           %0 in case of success
+ *           %FFA_ERROR_NOT_SUPPORTED
+ *           %FFA_ERROR_INVALID_PARAMETERS
+ *           %FFA_ERROR_DENIED
+ * * w4-7:   Should be zero.
+ */
+#define FFA_FRAMEWORK_MSG_PM_RESP 2
+
+/**
+ * FFA_WARM_BOOT_TYPE_S2RAM - The system resumes from suspend to RAM.
+ */
+#define FFA_WARM_BOOT_TYPE_S2RAM 0
+
+/**
+ * FFA_WARM_BOOT_TYPE_NOT_S2RAM - The PE powers up after another power down.
+ */
+#define FFA_WARM_BOOT_TYPE_NOT_S2RAM 1
+
+/**
+ * FFA_ENDPOINT_ID_SECURE - Bit set in the ID of every secure world endpoint.
+ *
+ * The SPMC and the secure partitions have it, no normal world endpoint does.
+ */
+#define FFA_ENDPOINT_ID_SECURE (1U << 15)
